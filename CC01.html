@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculate your Carbon Footprint</title>
+  <!-- Font Awesome for tab icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      margin: 0;
+      background: #ffffff;
+      color: #212d1d;
+    }
+    .main-header {
+      background: #5e0279;
+      padding: 1em 0.5em;
+    }
+    .main-header nav {
+  display: flex;
+  align-items: center; /* vertical center */
+  gap: 2em;            /* space between links */
+  justify-content: flex-start; /* align left */
+}
+
+.nav-link {
+  color: #ffce00;
+  text-decoration: none;
+  font-size: 1.18em;
+  letter-spacing: 0.05em;
+  font-weight: bold;
+}
+
+    
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    .navbar .logo {
+      margin-right: auto; /* Push other nav links to right */
+      display: flex;
+      align-items: center;
+    }
+    .logo img {
+  width: 220px;  /* Set desired width */
+  height: 90px;  /* Set desired height */
+  object-fit: contain; /* Ensures image maintains aspect ratio within the set dimensions */
+  display: block;
+}
+
+
+    .page-title {
+      text-align: center;
+      margin-top: 2em;
+      font-size: 2.5em;
+      color: #098a43;
+      font-weight: 600;
+      margin-bottom: 0.5em;
+    }
+    .instructions {
+      max-width: 700px;
+      margin: 2em auto 0 auto;
+      background: #f4f9f4;
+      border-radius: 16px;
+      box-shadow: 0px 8px 24px #0001;
+      padding: 2em;
+    }
+    .instructions h2 {
+      font-weight: 400;
+      color: #146c37;
+      margin-bottom: 1em;
+    }
+    .instructions ul {
+      padding-left: 1.5em;
+    }
+    .instructions li {
+      margin-bottom: 0.75em;
+      font-size: 1.12em;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      border-bottom: 2px solid #e0e0e0;
+      margin-top: 2em;
+      margin-bottom: 1em;
+      gap: 0.5em;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: none;
+      border: none;
+      font-size: 1.15em;
+      font-family: inherit;
+      padding: 0.8em 2em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      border-radius: 8px 8px 0 0;
+      transition: background 0.2s;
+      color: #222b22;
+    }
+    .tab i {
+      font-size: 1.24em;
+    }
+    .tab.active,
+    .tab:hover {
+      background: #b75bf4;
+      color: #027d08;
+      box-shadow: 0 2px 8px #0002;
+    }
+    .tab-content {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 1.5em 2em;
+      background: #fefefe;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 8px 32px #0001;
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    form > section {
+      margin-bottom: 1.5em;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5em;
+      font-weight: 600;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 0.5em;
+      margin-top: 0.25em;
+      box-sizing: border-box;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    button.save-btn,
+    button.add-instance-btn,
+    button.next-prev-btn {
+      background-color: #097201;
+      color: #fff;
+      border: none;
+      padding: 0.7em 1.5em;
+      margin-right: 0.5em;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button.save-btn:hover,
+    button.add-instance-btn:hover,
+    button.next-prev-btn:hover {
+      background-color: #0f4f24;
+    }
+    .action-group {
+      margin-top: 1em;
+      margin-bottom: 3em;
+    }
+
+    /* Table styles for saved data */
+    #data-display {
+      max-width: 700px;
+      margin: 2em auto;
+      padding: 1em;
+      background: #f0f8f0;
+      border-radius: 12px;
+    }
+    #data-display h3 {
+      color: #146c37;
+      margin-bottom: 1em;
+      text-align: center;
+    }
+    #saved-data-tables h4 {
+      color: #146c37;
+      margin-bottom: 0.3em;
+      margin-top: 1em;
+      text-transform: capitalize;
+    }
+    #saved-data-tables table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 2em;
+      border: 1px solid #ccc;
+    }
+    #saved-data-tables th,
+    #saved-data-tables td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 0.94em;
+    }
+    #saved-data-tables th {
+      background-color: #e0f2e9;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .instructions,
+      .tab-content,
+      #data-display {
+        max-width: 97vw;
+        padding: 1em;
+      }
+      .main-header nav {
+        gap: 1em;
+        font-size: 1em;
+      }
+      .page-title {
+        font-size: 2em;
+      }
+    }
+    @media (max-width: 600px) {
+      .tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        font-size: 0.92em;
+      }
+      .tab {
+        padding: 0.6em 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <nav>
+        <div class="logo">
+            <img src="F:\KavachOne_logo-removebg-preview.png" alt="Site Logo" />
+          </div>
+      <a href="#" class="nav-link">Home</a>
+      <a href="#" class="nav-link">Connect</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page-title">Calculate your Carbon Footprint</h1>
+    <section class="instructions">
+      <h2>Instructions for filling out the form:</h2>
+      <ul>
+        <li>
+          For each tab, fill out the form and click on <strong>'Save'</strong> to
+          save your changes.
+        </li>
+        <li>
+          To add another instance for the same tab, click on
+          <strong>'Add Another Instance'</strong> after saving the current
+          instance.
+        </li>
+        <li>
+          Use <strong>'Go to Next/Previous Tab'</strong> to navigate between the
+          tabs.
+        </li>
+        <li>
+          Fields marked as <span style="color: #d35400;">*</span> are mandatory
+          fields.
+        </li>
+        <li>
+          Ensure that you have saved your last instances in each tab. If you do not
+          have the data for any particular Tab/Facility, choose any option for
+          mandatory fields and enter <strong>'0'</strong> in the <strong>'Amount/Distance'</strong>
+          fields.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Tabs Navigation -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="fossil-fuel" id="tab-fossil-fuel"><i class="fa-solid fa-gas-pump"></i> Fossil Fuel</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="fugitive" id="tab-fugitive"><i class="fa-solid fa-industry"></i> Fugitive</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="electricity" id="tab-electricity"><i class="fa-solid fa-bolt"></i> Electricity</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="water" id="tab-water"><i class="fa-solid fa-water"></i> Water</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="waste" id="tab-waste"><i class="fa-solid fa-trash"></i> Waste</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="travel" id="tab-travel"><i class="fa-solid fa-plane"></i> Travel</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="offset" id="tab-offset"><i class="fa-solid fa-leaf"></i> Offset</button>
+    </nav>
+
+    <!-- Tab Contents -->
+    <section id="fossil-fuel" class="tab-content active" role="tabpanel" aria-labelledby="tab-fossil-fuel">
+      <form id="form-fossil-fuel">
+        <section>
+          <label for="facility-fossil">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-fossil" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-fossil">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-fossil" name="year" required>
+            <option value="">Select Year</option>
+            <!-- Years 1990-2026 -->
+            <script>
+              for(let y=1990;y<=2026;y++){
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-fossil">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-fossil" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="fuelType">Fuel Type <span style="color:#d35400;">*</span></label>
+          <select id="fuelType" name="fuelType" required>
+            <option value="">Select Fuel Type</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="CNG">CNG</option>
+            <option value="LPG">LPG</option>
+            <option value="PNG">PNG</option>
+          </select>
+        </section>
+        <section>
+          <label for="fuelUnit">Unit <span style="color:#d35400;">*</span></label>
+          <select id="fuelUnit" name="fuelUnit" required>
+            <option value="">Select Unit</option>
+            <option value="Kg">Kg</option>
+            <option value="Tonne">Tonne</option>
+            <option value="Litre">Litre</option>
+          </select>
+        </section>
+        <section>
+          <label for="fuelAmount">Amount Consumed (₹) <span style="color:#d35400;">*</span></label>
+          <input type="number" id="fuelAmount" name="fuelAmount" min="0" step="any" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="fugitive">Go to Next Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="fugitive" class="tab-content" role="tabpanel" aria-labelledby="tab-fugitive">
+      <form id="form-fugitive">
+        <section>
+          <label for="facility-fugitive">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-fugitive" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-fugitive">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-fugitive" name="year" required>
+            <option value="">Select Year</option>
+            <script>
+              for (let y = 1990; y <= 2026; y++) {
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-fugitive">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-fugitive" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="appType">Application Type <span style="color:#d35400;">*</span></label>
+          <select id="appType" name="appType" required>
+            <option value="">Select Application Type</option>
+            <option value="Domestic">Domestic</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Industrial">Industrial</option>
+            <option value="ACs">ACs</option>
+          </select>
+        </section>
+        <section>
+          <label for="fugitiveUnits">Number of Units <span style="color:#d35400;">*</span></label>
+          <input type="number" id="fugitiveUnits" name="fugitiveUnits" min="0" step="1" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="electricity">Go to Next Tab</button>
+          <button type="button" class="next-prev-btn" data-target="fossil-fuel">Go to Previous Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="electricity" class="tab-content" role="tabpanel" aria-labelledby="tab-electricity">
+      <form id="form-electricity">
+        <section>
+          <label for="facility-electricity">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-electricity" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-electricity">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-electricity" name="year" required>
+            <option value="">Select Year</option>
+            <script>
+              for (let y = 1990; y <= 2026; y++) {
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-electricity">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-electricity" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="elecType">Electricity Type <span style="color:#d35400;">*</span></label>
+          <select id="elecType" name="elecType" required>
+            <option value="">Select Type</option>
+            <option value="Solar">Solar</option>
+            <option value="Coal / Thermal">Coal / Thermal</option>
+          </select>
+        </section>
+        <section>
+          <label for="elecSource">Electricity Source <span style="color:#d35400;">*</span></label>
+          <input type="text" id="elecSource" name="elecSource" required />
+        </section>
+        <section>
+          <label for="elecUnit">Unit <span style="color:#d35400;">*</span></label>
+          <input type="text" id="elecUnit" name="elecUnit" required />
+        </section>
+        <section>
+          <label for="elecAmount">Amount Consumed (₹) <span style="color:#d35400;">*</span></label>
+          <input type="number" id="elecAmount" name="elecAmount" min="0" step="any" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="water">Go to Next Tab</button>
+          <button type="button" class="next-prev-btn" data-target="fugitive">Go to Previous Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="water" class="tab-content" role="tabpanel" aria-labelledby="tab-water">
+      <form id="form-water">
+        <section>
+          <label for="facility-water">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-water" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-water">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-water" name="year" required>
+            <option value="">Select Year</option>
+            <script>
+              for (let y = 1990; y <= 2026; y++) {
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-water">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-water" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="waterType">Water Type <span style="color:#d35400;">*</span></label>
+          <input type="text" id="waterType" name="waterType" required />
+        </section>
+        <section>
+          <label for="dischargeSite">Discharge Site <span style="color:#d35400;">*</span></label>
+          <input type="text" id="dischargeSite" name="dischargeSite" required />
+        </section>
+        <section>
+          <label for="waterUnit">Unit <span style="color:#d35400;">*</span></label>
+          <input type="text" id="waterUnit" name="waterUnit" required />
+        </section>
+        <section>
+          <label for="waterAmount">Amount <span style="color:#d35400;">*</span></label>
+          <input type="number" id="waterAmount" name="waterAmount" min="0" step="any" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="waste">Go to Next Tab</button>
+          <button type="button" class="next-prev-btn" data-target="electricity">Go to Previous Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="waste" class="tab-content" role="tabpanel" aria-labelledby="tab-waste">
+      <form id="form-waste">
+        <section>
+          <label for="facility-waste">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-waste" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-waste">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-waste" name="year" required>
+            <option value="">Select Year</option>
+            <script>
+              for (let y = 1990; y <= 2026; y++) {
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-waste">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-waste" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="wasteType">Waste Type <span style="color:#d35400;">*</span></label>
+          <input type="text" id="wasteType" name="wasteType" required />
+        </section>
+        <section>
+          <label for="treatmentType">Treatment Type <span style="color:#d35400;">*</span></label>
+          <input type="text" id="treatmentType" name="treatmentType" required />
+        </section>
+        <section>
+          <label for="wasteUnit">Unit <span style="color:#d35400;">*</span></label>
+          <input type="text" id="wasteUnit" name="wasteUnit" required />
+        </section>
+        <section>
+          <label for="wasteAmount">Amount <span style="color:#d35400;">*</span></label>
+          <input type="number" id="wasteAmount" name="wasteAmount" min="0" step="any" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="travel">Go to Next Tab</button>
+          <button type="button" class="next-prev-btn" data-target="water">Go to Previous Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="travel" class="tab-content" role="tabpanel" aria-labelledby="tab-travel">
+      <form id="form-travel">
+        <section>
+          <label for="facility-travel">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-travel" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-travel">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-travel" name="year" required>
+            <option value="">Select Year</option>
+            <script>
+              for (let y = 1990; y <= 2026; y++) {
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-travel">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-travel" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="travelMode">Mode of Transport <span style="color:#d35400;">*</span></label>
+          <select id="travelMode" name="travelMode" required>
+            <option value="">Select Mode</option>
+            <option value="Car">Car</option>
+            <option value="Train">Train</option>
+            <option value="Bus">Bus</option>
+            <option value="Flight">Flight</option>
+          </select>
+        </section>
+        <section>
+          <label for="flightLength">Flight Length</label>
+          <input type="text" id="flightLength" name="flightLength" placeholder="(If applicable)" />
+        </section>
+        <section>
+          <label for="travelDistance">Distance Travelled (km) <span style="color:#d35400;">*</span></label>
+          <input type="number" id="travelDistance" name="travelDistance" min="0" step="any" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="offset">Go to Next Tab</button>
+          <button type="button" class="next-prev-btn" data-target="waste">Go to Previous Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="offset" class="tab-content" role="tabpanel" aria-labelledby="tab-offset">
+      <form id="form-offset">
+        <section>
+          <label for="facility-offset">Facility <span style="color:#d35400;">*</span></label>
+          <select id="facility-offset" name="facility" required>
+            <option value="">Select Facility</option>
+            <option value="Residential Area">Residential Area</option>
+            <option value="School/Shop">School/Shop</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+        </section>
+        <section>
+          <label for="year-offset">Year <span style="color:#d35400;">*</span></label>
+          <select id="year-offset" name="year" required>
+            <option value="">Select Year</option>
+            <script>
+              for (let y = 1990; y <= 2026; y++) {
+                document.write(`<option value="${y}">${y}</option>`);
+              }
+            </script>
+          </select>
+        </section>
+        <section>
+          <label for="month-offset">Month <span style="color:#d35400;">*</span></label>
+          <select id="month-offset" name="month" required>
+            <option value="">Select Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </section>
+        <section>
+          <label for="numTrees">Number of Trees in the Facility <span style="color:#d35400;">*</span></label>
+          <input type="number" id="numTrees" name="numTrees" min="0" step="1" required />
+        </section>
+        <section>
+          <label for="areaGrass">Area Covered Under Grass (m²) <span style="color:#d35400;">*</span></label>
+          <input type="number" id="areaGrass" name="areaGrass" min="0" step="any" required />
+        </section>
+        <section>
+          <label for="areaWater">Area Covered Under Water (m²) <span style="color:#d35400;">*</span></label>
+          <input type="number" id="areaWater" name="areaWater" min="0" step="any" required />
+        </section>
+        <div class="action-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" class="next-prev-btn" data-target="travel">Go to Previous Tab</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Data Display section -->
+    <section id="data-display">
+      <h3>Saved Data Overview</h3>
+      <div id="saved-data-tables"></div>
+      <button id="exportExcelBtn" style="margin-top:1em; padding:0.7em 1.2em; background:#146c37; color:#fff; border:none; border-radius:6px; cursor:pointer;">
+        Export All Data to Excel
+      </button>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll(".tab");
+    const tabContents = document.querySelectorAll(".tab-content");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.getAttribute("aria-controls");
+        // activate tab and tabpanel
+        tabs.forEach((t) => {
+          t.classList.toggle("active", t === tab);
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        tabContents.forEach((panel) =>
+          panel.classList.toggle("active", panel.id === targetId)
+        );
+      });
+    });
+
+    // Next/Previous button logic
+    const navButtons = document.querySelectorAll(".next-prev-btn");
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+        if (!target) return;
+        const targetTab = document.querySelector(`.tab[aria-controls="${target}"]`);
+        if (targetTab) targetTab.click();
+      });
+    });
+
+    // Data store for each tab
+    const savedData = {
+      "fossil-fuel": [],
+      fugitive: [],
+      electricity: [],
+      water: [],
+      waste: [],
+      travel: [],
+      offset: [],
+    };
+
+    // Helper: Generate table HTML for array of objects and display in container
+    function updateTables() {
+      const container = document.getElementById("saved-data-tables");
+      container.innerHTML = "";
+
+      for (const [tab, dataArray] of Object.entries(savedData)) {
+        if (dataArray.length === 0) continue;
+
+        const table = document.createElement("table");
+        table.style.borderCollapse = "collapse";
+        table.style.width = "100%";
+        table.style.marginBottom = "2em";
+        table.border = "1";
+
+        // Create header row from keys of first object
+        const headerRow = document.createElement("tr");
+        Object.keys(dataArray[0]).forEach((key) => {
+          const th = document.createElement("th");
+          th.textContent = key
+            .replace(/([A-Z])/g, " $1")
+            .replace(/^./, (str) => str.toUpperCase());
+          th.style.border = "1px solid #ccc";
+          th.style.padding = "6px 8px";
+          th.style.backgroundColor = "#e0f2e9";
+          headerRow.appendChild(th);
+        });
+        table.appendChild(headerRow);
+
+        // Add data rows
+        dataArray.forEach((item) => {
+          const row = document.createElement("tr");
+          Object.values(item).forEach((value) => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            td.style.border = "1px solid #ccc";
+            td.style.padding = "6px 8px";
+            row.appendChild(td);
+          });
+          table.appendChild(row);
+        });
+
+        // Add title above table
+        const title = document.createElement("h4");
+        title.textContent = tab.replace(/-/g, " ");
+        title.style.color = "#146c37";
+        title.style.marginBottom = "0.3em";
+
+        container.appendChild(title);
+        container.appendChild(table);
+      }
+    }
+
+    // Extract data from each form and save in savedData object
+    function saveFormData(tabId, formEl) {
+      const formData = new FormData(formEl);
+      const dataObj = {};
+      formData.forEach((value, key) => {
+        dataObj[key] = value;
+      });
+      savedData[tabId].push(dataObj);
+      updateTables();
+    }
+
+    // Attach submit event listeners to all forms
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const tabId = form.closest("section.tab-content").id;
+        saveFormData(tabId, form);
+        alert(
+          "Data saved for " + tabId.replace(/-/g, " ")
+        );
+        form.reset();
+      });
+    });
+
+    // Excel Export using SheetJS
+    // Load SheetJS library dynamically
+    function loadSheetJSAndExport() {
+      if (window.XLSX) {
+        exportToExcel();
+      } else {
+        const script = document.createElement("script");
+        script.src =
+          "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+        script.onload = exportToExcel;
+        document.head.appendChild(script);
+      }
+    }
+
+    // Convert savedData to multiple sheets and export Excel file
+    function exportToExcel() {
+      const wb = XLSX.utils.book_new();
+      for (const [tab, dataArray] of Object.entries(savedData)) {
+        if (dataArray.length === 0) continue;
+        const ws = XLSX.utils.json_to_sheet(dataArray);
+        XLSX.utils.book_append_sheet(
+          wb,
+          ws,
+          tab.replace(/-/g, " ").substring(0, 31)
+        );
+      }
+      XLSX.writeFile(wb, "Carbon_Footprint_Data.xlsx");
+    }
+
+    document
+      .getElementById("exportExcelBtn")
+      .addEventListener("click", () => {
+        loadSheetJSAndExport();
+      });
+  </script>
+</body>
+</html>
